@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Invalid Picklist Values">
+        <template if:true={hasInvalidValues}>
+            <lightning-datatable
+                key-field="apiName"
+                data={invalidFields}
+                columns={columns}>
+            </lightning-datatable>
+        </template>
+
+        <template if:false={hasInvalidValues}>
+            <div class="slds-p-around_medium">
+                No invalid or restricted picklist values found.
+            </div>
+        </template>
+    </lightning-card>
+</template>

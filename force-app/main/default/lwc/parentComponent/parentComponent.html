@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Parent - Account Records">
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <!-- Success Data -->
+        <template if:true={accounts}>
+            <c-child-component account-data={accounts}></c-child-component>
+        </template>
+
+        <!-- Error Message -->
+        <template if:true={error}>
+            <p style="color:red; padding:10px;">
+                Error loading account records
+            </p>
+        </template>
+
+    </lightning-card>
+</template>
